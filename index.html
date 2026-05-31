@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 다낭 워크샵 앨범 · Đà Nẵng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF4EA; --cream-2:#F3EAD9; --sand:#E6D8C0;
+    --ink:#2B2620; --ink-soft:#6A6052;
+    --terracotta:#BE6444; --terracotta-deep:#A1502E;
+    --teal:#2F6E6B; --gold:#BE9659; --line:rgba(43,38,32,.14);
+    --serif:"Cormorant Garamond",serif;
+    --kr-serif:"Gowun Batang",serif;
+    --kr-sans:"Gowun Dodum",sans-serif;
+    --sans:"Jost",sans-serif;
+    --pad-x:clamp(22px,5.5vw,96px);
+    --pad-y:clamp(26px,5vh,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--ink);color:var(--ink);
+    font-family:var(--kr-sans);-webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  img{display:block;}
+
+  .eyebrow{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.42em;font-size:12px;color:var(--terracotta);}
+
+  /* ---------------- BOOK / PAGER ---------------- */
+  .book{position:fixed;inset:0;overflow:hidden;background:var(--cream);}
+  .page{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    padding:var(--pad-y) var(--pad-x);
+    background:var(--cream);
+    opacity:0;visibility:hidden;transform:scale(1.012);
+    transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s linear .7s;
+    z-index:1;
+  }
+  .page.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);z-index:2;}
+  .page[data-bg="cream2"]{background:var(--cream-2);}
+  .page[data-bg="ink"]{background:var(--ink);color:var(--cream);}
+  .page[data-bg="image"]{padding:0;}
+
+  .page-head{flex:0 0 auto;margin-bottom:clamp(16px,2.4vh,30px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .page-head .sec-num{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);}
+  .page-head h3{font-family:var(--kr-serif);font-weight:700;font-size:clamp(28px,4.6vw,58px);line-height:1.04;letter-spacing:-.015em;margin-top:8px;}
+  .page-head h3 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink-soft);}
+  .page-head .desc{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.4vw,18px);color:var(--ink-soft);line-height:1.55;max-width:320px;text-align:left;}
+
+  /* photo grids fill remaining space */
+  .pgrid{flex:1 1 auto;min-height:0;display:grid;gap:clamp(10px,1.3vw,18px);}
+  figure{position:relative;overflow:hidden;background:var(--sand);cursor:zoom-in;border-radius:2px;}
+  figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  figure:hover img{transform:scale(1.05);}
+  figure::after{content:"";position:absolute;inset:0;background:rgba(43,38,32,0);transition:background .5s ease;}
+  figure:hover::after{background:rgba(43,38,32,.05);}
+
+  .g-night{grid-template-columns:1fr 1.7fr;grid-template-rows:repeat(3,1fr);}
+  .g-night figure:first-child{grid-row:span 3;}
+  .g-bana{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);}
+  .g-food{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);}
+  .g-cafe{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);}
+  .g-cafe figure:first-child{grid-row:span 2;}
+  .g-together{grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(2,1fr);}
+  .g-together figure:first-child{grid-row:span 2;}
+
+  @media(max-width:780px){
+    .page-head .desc{display:none;}
+    .g-night{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,1fr);}
+    .g-night figure:first-child{grid-row:span 1;}
+    .g-food{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);}
+    .g-cafe{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);}
+    .g-together{grid-template-columns:repeat(2,1fr);grid-template-rows:1.4fr 1fr;}
+    .g-together figure:first-child{grid-column:span 2;grid-row:span 1;}
+  }
+
+  /* ---------------- COVER ---------------- */
+  .cover{padding:0 !important;cursor:pointer;}
+  .cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;}
+  .cover.active .cover-img{animation:heroZoom 16s ease-out forwards;}
+  @keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,28,34,.32) 0%,rgba(20,28,34,0) 30%,rgba(18,22,26,.12) 56%,rgba(16,20,24,.74) 100%);}
+  .cover-inner{position:relative;z-index:2;margin-top:auto;padding:var(--pad-x);color:#fff;width:100%;}
+  .cover .eyebrow{color:#F1D8C4;}
+  .cover-title{font-family:var(--kr-serif);font-weight:700;font-size:clamp(58px,15vw,176px);line-height:.92;letter-spacing:-.01em;margin:.12em 0 .2em;text-shadow:0 2px 44px rgba(0,0,0,.4);}
+  .cover-title em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,6.2vw,70px);line-height:1;color:#FBEFE0;margin-top:.16em;}
+  .cover-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--sans);letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:rgba(255,255,255,.92);}
+  .cover-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--terracotta);}
+  .tap-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--sans);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.72);animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+  /* ---------------- TEXT PAGES ---------------- */
+  .textpage{align-items:center;justify-content:center;text-align:center;cursor:pointer;}
+  .textpage .eyebrow{color:var(--teal);}
+  .textpage h2{font-family:var(--kr-serif);font-weight:400;font-size:clamp(27px,4.4vw,48px);line-height:1.5;letter-spacing:-.01em;margin:26px 0 28px;max-width:880px;}
+  .textpage h2 .hl{color:var(--terracotta);}
+  .textpage p{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,21px);line-height:1.7;color:var(--ink-soft);max-width:600px;}
+  .rule{width:54px;height:1px;background:var(--terracotta);margin:38px auto 0;}
+
+  .closing{align-items:center;justify-content:center;text-align:center;cursor:pointer;}
+  .closing .eyebrow{color:var(--gold);}
+  .closing h4{font-family:var(--kr-serif);font-weight:400;font-size:clamp(34px,7vw,84px);line-height:1.05;margin:22px 0 10px;}
+  .closing h4 em{display:block;font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:clamp(22px,4vw,46px);margin-top:.1em;}
+  .closing p{font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.8vw,20px);color:rgba(250,244,234,.6);margin-top:30px;}
+  .closing .sig{margin-top:44px;font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(250,244,234,.45);}
+
+  /* ---------------- NAV CHROME ---------------- */
+  .nav-arrow{
+    position:fixed;top:50%;transform:translateY(-50%);z-index:40;
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.34);
+    background:rgba(40,36,30,.30);backdrop-filter:blur(6px);color:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:26px;font-weight:300;
+    transition:background .25s ease,transform .25s ease,opacity .3s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .nav-arrow:hover{background:rgba(190,100,68,.85);}
+  .nav-prev{left:max(14px,2vw);}
+  .nav-next{right:max(14px,2vw);}
+  .nav-arrow.hide{opacity:0;pointer-events:none;}
+  @media(max-width:640px){.nav-arrow{width:42px;height:42px;font-size:20px;}}
+
+  .pager-meta{position:fixed;top:max(18px,2.4vh);right:max(18px,2.4vw);z-index:40;
+    font-family:var(--sans);font-size:12px;letter-spacing:.26em;color:var(--ink-soft);text-align:right;mix-blend-mode:difference;color:#fff;}
+  .pager-meta b{font-weight:500;}
+  .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--terracotta);z-index:40;width:0;transition:width .6s cubic-bezier(.2,.7,.2,1);}
+
+  /* ---------------- LIGHTBOX ---------------- */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(18,16,13,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease;backdrop-filter:blur(3px);}
+  .lb.open{opacity:1;pointer-events:auto;}
+  .lb img{max-width:92vw;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:2px;box-shadow:0 30px 90px rgba(0,0,0,.6);opacity:0;transform:scale(.97);transition:opacity .4s ease,transform .4s ease;}
+  .lb.open img{opacity:1;transform:none;}
+  .lb-btn{position:absolute;background:none;border:none;color:rgba(255,255,255,.78);cursor:pointer;font-family:var(--sans);display:flex;align-items:center;justify-content:center;transition:color .25s ease,transform .25s ease;-webkit-tap-highlight-color:transparent;}
+  .lb-btn:hover{color:#fff;}
+  .lb-close{top:24px;right:26px;width:46px;height:46px;font-size:30px;font-weight:300;line-height:1;}
+  .lb-nav{top:50%;transform:translateY(-50%);width:64px;height:64px;font-size:42px;font-weight:300;}
+  .lb-nav:hover{transform:translateY(-50%) scale(1.12);}
+  .lb-prev{left:max(14px,2vw);} .lb-next{right:max(14px,2vw);}
+  .lb-count{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-family:var(--sans);letter-spacing:.3em;font-size:12px;}
+  .lb-count b{color:#fff;font-weight:500;}
+  @media(max-width:640px){.lb-nav{width:46px;height:46px;font-size:32px;}}
+</style>
+</head>
+<body>
+
+<div class="book" id="book">
+
+  <!-- ===== 1 · COVER ===== -->
+  <section class="page cover tap-next" data-bg="image" data-label="Cover" data-screen-label="Cover">
+    <img class="cover-img" src="uploads/KakaoTalk_20260531_165208281_20.jpg" alt="다낭 미케 해변">
+    <div class="cover-inner">
+      <p class="eyebrow">Workshop Retreat · Vietnam</p>
+      <h1 class="cover-title">다낭<em>Đà Nẵng, 2026</em></h1>
+      <div class="cover-meta"><span>2026 워크샵</span><span class="dot"></span><span>Central Vietnam</span><span class="dot"></span><span>Photo Album</span></div>
+    </div>
+    <div class="tap-hint">Tap or press → to begin</div>
+  </section>
+
+  <!-- ===== 2 · PROLOGUE ===== -->
+  <section class="page textpage tap-next" data-label="Prologue" data-screen-label="Prologue">
+    <p class="eyebrow">Prologue</p>
+    <h2>바다와 햇살, 그리고 <span class="hl">함께한 시간.</span><br>다낭에서의 며칠을 담았습니다.</h2>
+    <p>A few unforgettable days on the coast of central Vietnam — the beach, the mountains, the long tables full of food, and the people who made it ours.</p>
+    <div class="rule"></div>
+  </section>
+
+  <!-- ===== 3 · NIGHT ===== -->
+  <section class="page grid-page" data-label="City Lights" data-screen-label="Night City">
+    <div class="page-head">
+      <div><div class="sec-num">01</div><p class="eyebrow">After Dark</p><h3>도시의 밤 <em>City Lights</em></h3></div>
+      <p class="desc">해안 도로를 따라 불을 밝힌 다낭의 밤.</p>
+    </div>
+    <div class="pgrid g-night">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_06.jpg" alt="다낭 도시 야경"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_172247694.jpg" alt="다낭 해변 도로 야경"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_08.jpg" alt="다낭 해안 야경"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_172218630.jpg" alt="다낭 도심 빌딩 야경"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 4 · BA NA ===== -->
+  <section class="page grid-page" data-bg="cream2" data-label="Bà Nà Hills" data-screen-label="Ba Na Hills">
+    <div class="page-head">
+      <div><div class="sec-num">02</div><p class="eyebrow">Day Trip · 1487m</p><h3>바나힐스 <em>Bà Nà Hills</em></h3></div>
+      <p class="desc">케이블카로 오른 구름 위 산정. 골든 브리지와 하얀 불상.</p>
+    </div>
+    <div class="pgrid g-bana">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165212596.jpg" alt="골든 브리지 손 조형물"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_27.jpg" alt="바나힐 케이블카와 불상"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_28.jpg" alt="바나힐 정상 표지석"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165212596_01.jpg" alt="린응사 백색 불상"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 5 · FOOD I ===== -->
+  <section class="page grid-page" data-label="At the Table I" data-screen-label="Food 1">
+    <div class="page-head">
+      <div><div class="sec-num">03 <span style="font-family:var(--serif);font-style:italic;color:var(--ink-soft)">· I</span></div><p class="eyebrow">Vietnamese Table</p><h3>미식의 시간 <em>At the Table</em></h3></div>
+      <p class="desc">해산물부터 반쎄오, 미꽝까지 — 매 끼니가 하이라이트.</p>
+    </div>
+    <div class="pgrid g-food">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_21.jpg" alt="해산물 모둠"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_16.jpg" alt="넴루이 꼬치"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_10.jpg" alt="새우 스프링롤"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_15.jpg" alt="반쎄오"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_01.jpg" alt="해산물 한상"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_13.jpg" alt="새우 볶음"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 6 · FOOD II ===== -->
+  <section class="page grid-page" data-bg="cream2" data-label="At the Table II" data-screen-label="Food 2">
+    <div class="page-head">
+      <div><div class="sec-num">03 <span style="font-family:var(--serif);font-style:italic;color:var(--ink-soft)">· II</span></div><p class="eyebrow">Vietnamese Table</p><h3>미식의 시간 <em>At the Table</em></h3></div>
+      <p class="desc">갓 구운 오징어와 갈릭 새우, 그리고 미꽝 한 그릇.</p>
+    </div>
+    <div class="pgrid g-food">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_11.jpg" alt="모둠 구이 오징어"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_17.jpg" alt="미꽝"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_04.jpg" alt="해물 짬뽕"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_22.jpg" alt="갈릭 새우"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_14.jpg" alt="라이스페이퍼 쌈 채소"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_24.jpg" alt="반봇록"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 7 · FOOD III ===== -->
+  <section class="page grid-page" data-label="At the Table III" data-screen-label="Food 3">
+    <div class="page-head">
+      <div><div class="sec-num">03 <span style="font-family:var(--serif);font-style:italic;color:var(--ink-soft)">· III</span></div><p class="eyebrow">Vietnamese Table</p><h3>미식의 시간 <em>At the Table</em></h3></div>
+      <p class="desc">아침의 쌀국수와 반미, 그리고 달콤한 망고로 마무리.</p>
+    </div>
+    <div class="pgrid g-food">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_05.jpg" alt="조식과 쌀국수"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_12.jpg" alt="공심채 볶음"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_23.jpg" alt="튀긴 스프링롤"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_18.jpg" alt="반미와 주스"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165212596_02.jpg" alt="호텔 조식"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_03.jpg" alt="망고와 차"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 8 · CAFE ===== -->
+  <section class="page grid-page" data-bg="cream2" data-label="Cà Phê" data-screen-label="Cafe">
+    <div class="page-head">
+      <div><div class="sec-num">04</div><p class="eyebrow">Café &amp; a Drink</p><h3>카페, 그리고 한 잔 <em>Cà Phê</em></h3></div>
+      <p class="desc">진한 연유 커피와 망고 빙수, 노을빛 칵테일.</p>
+    </div>
+    <div class="pgrid g-cafe">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281.jpg" alt="망고 빙수"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_25.jpg" alt="아이스 커피 네 잔"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_07.jpg" alt="칵테일"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_19.jpg" alt="콩카페 코코넛 커피"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_02.jpg" alt="시리얼 아이스 커피"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 9 · TOGETHER ===== -->
+  <section class="page grid-page" data-label="Together" data-screen-label="Together">
+    <div class="page-head">
+      <div><div class="sec-num">05</div><p class="eyebrow">The Team</p><h3>함께한 사람들 <em>Together</em></h3></div>
+      <p class="desc">결국 가장 오래 남는 건 그 곁에 있던 얼굴들.</p>
+    </div>
+    <div class="pgrid g-together">
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_171627780.jpg" alt="마담란 단체 사진"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_26.jpg" alt="바나힐 셀카"></figure>
+      <figure><img class="shot" src="uploads/KakaoTalk_20260531_165208281_29.jpg" alt="바나힐 레드볼 앞 단체"></figure>
+    </div>
+  </section>
+
+  <!-- ===== 10 · CLOSING ===== -->
+  <section class="page closing tap-next" data-bg="ink" data-label="Hẹn gặp lại" data-screen-label="Closing">
+    <p class="eyebrow">Hẹn gặp lại</p>
+    <h4>다낭, 안녕<em>Until next time, Đà Nẵng</em></h4>
+    <p>2026 워크샵 · 35 frames from a few good days by the sea</p>
+    <div class="sig">Đà Nẵng — Việt Nam — MMXXVI</div>
+  </section>
+
+</div>
+
+<!-- nav chrome -->
+<button class="nav-arrow nav-prev" id="navPrev" aria-label="이전 페이지">&#8249;</button>
+<button class="nav-arrow nav-next" id="navNext" aria-label="다음 페이지">&#8250;</button>
+<div class="pager-meta"><b id="pgCur">01</b> / <span id="pgTotal">10</span></div>
+<div class="progress" id="progress"></div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="닫기">&times;</button>
+  <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="이전">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="다음">&#8250;</button>
+  <div class="lb-count"><b id="lbCur">1</b> &nbsp;/&nbsp; <span id="lbTotal">33</span></div>
+</div>
+
+<script>
+  /* ---------- PAGER ---------- */
+  const pages = [...document.querySelectorAll('.page')];
+  const navPrev = document.getElementById('navPrev');
+  const navNext = document.getElementById('navNext');
+  const pgCur = document.getElementById('pgCur');
+  const pgTotal = document.getElementById('pgTotal');
+  const progress = document.getElementById('progress');
+  let p = 0;
+  const pad = n => String(n).padStart(2,'0');
+  pgTotal.textContent = pad(pages.length);
+
+  function goPage(n){
+    p = Math.max(0, Math.min(pages.length-1, n));
+    pages.forEach((pg,i)=>pg.classList.toggle('active', i===p));
+    pgCur.textContent = pad(p+1);
+    progress.style.width = ((p+1)/pages.length*100) + '%';
+    navPrev.classList.toggle('hide', p===0);
+    navNext.classList.toggle('hide', p===pages.length-1);
+  }
+  const nextPage = ()=>goPage(p+1);
+  const prevPage = ()=>goPage(p-1);
+
+  navNext.addEventListener('click', e=>{e.stopPropagation();nextPage();});
+  navPrev.addEventListener('click', e=>{e.stopPropagation();prevPage();});
+
+  // tap-to-advance on cover / text pages
+  document.querySelectorAll('.tap-next').forEach(pg=>{
+    pg.addEventListener('click', ()=>{ if(!lb.classList.contains('open')) nextPage(); });
+  });
+
+  goPage(0);
+
+  /* ---------- LIGHTBOX ---------- */
+  const shots = [...document.querySelectorAll('img.shot')];
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCur = document.getElementById('lbCur');
+  const lbTotal = document.getElementById('lbTotal');
+  let idx = 0;
+  lbTotal.textContent = shots.length;
+
+  function show(i){ idx=(i+shots.length)%shots.length; lbImg.src=shots[idx].src; lbImg.alt=shots[idx].alt||''; lbCur.textContent=idx+1; }
+  function openLb(i){ show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); }
+
+  shots.forEach((img,i)=>img.addEventListener('click',e=>{e.stopPropagation();openLb(i);}));
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();show(idx-1);});
+  document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();show(idx+1);});
+  lb.addEventListener('click',e=>{ if(e.target===lb||e.target===lbImg) closeLb(); });
+
+  /* ---------- KEYBOARD ---------- */
+  document.addEventListener('keydown',e=>{
+    if(lb.classList.contains('open')){
+      if(e.key==='Escape')closeLb();
+      else if(e.key==='ArrowLeft')show(idx-1);
+      else if(e.key==='ArrowRight')show(idx+1);
+      return;
+    }
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')nextPage();
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')prevPage();
+  });
+
+  /* ---------- SWIPE ---------- */
+  let tx=0, ty=0;
+  document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)<50 || Math.abs(dx)<Math.abs(dy)) return;
+    if(lb.classList.contains('open')) show(idx + (dx<0?1:-1));
+    else (dx<0?nextPage():prevPage());
+  },{passive:true});
+
+  /* ---------- WHEEL (gentle page step) ---------- */
+  let wheelLock=false;
+  document.addEventListener('wheel',e=>{
+    if(lb.classList.contains('open')||wheelLock) return;
+    if(Math.abs(e.deltaY)<24) return;
+    wheelLock=true; setTimeout(()=>wheelLock=false,780);
+    (e.deltaY>0?nextPage():prevPage());
+  },{passive:true});
+</script>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#BE6444"/>
+    <rect x="22" y="58" width="56" height="20" rx="2" fill="#FAF4EA"/>
+    <circle cx="68" cy="30" r="9" fill="#FAF4EA"/>
+    <path d="M22 58 L40 40 L52 52 L64 42 L78 58 Z" fill="#2F6E6B"/>
+  </svg>
+</template>
+</body>
+</html>
